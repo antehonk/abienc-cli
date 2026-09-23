@@ -30,7 +30,8 @@ function main(argv: string[]): number {
       return 0;
     }
     if (arg === '--args') {
-      rawArgs = argv[i + 1] ?? '';
+      if (i + 1 >= argv.length) throw new Error('--args needs a value');
+      rawArgs = argv[i + 1];
       i += 1;
       continue;
     }
